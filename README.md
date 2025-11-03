@@ -54,6 +54,29 @@ Specify a custom title for your documentation:
 bruno-docs generate /path/to/bruno/collection -o ./docs --title "My API Documentation"
 ```
 
+### Publish to GitHub Pages
+
+Generate and automatically publish to GitHub Pages:
+
+```bash
+bruno-docs generate /path/to/bruno/collection -o ./docs --publish
+```
+
+This will:
+1. Generate your documentation
+2. Create/update a `gh-pages` branch
+3. Push the docs to GitHub
+4. Configure GitHub Pages to use the `gh-pages` branch (if you have GitHub CLI installed)
+5. Give you the live URL
+
+**Publish to a different repository:**
+
+```bash
+bruno-docs generate /path/to/bruno/collection -o ./docs --publish --gh-repo https://github.com/username/my-docs-repo.git
+```
+
+This is useful when you want to publish documentation to a separate public repository while keeping your Bruno collection private
+
 ### All Options
 
 ```bash
@@ -64,6 +87,9 @@ Options:
   -t, --title <title>        Documentation title
   --bruno-url <url>          Bruno collection URL for "Fetch in Bruno" button
   --theme <theme>            Theme (light/dark) (default: "light")
+  --publish                  Publish to GitHub Pages after generation
+  --gh-repo <url>            GitHub repository URL to publish to (defaults to current repo)
+  --gh-branch <branch>       GitHub Pages branch (default: "gh-pages")
   -h, --help                 Display help
 ```
 
