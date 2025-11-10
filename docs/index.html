@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZEIT API</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav id="sidebar" class="sidebar-wrapper">
+            <div class="sidebar-content">
+                <div class="sidebar-item sidebar-brand">ZEIT API</div>
+                <div class="sidebar-item sidebar-menu">
+                    <div id="tree"></div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="page-content">
+            <div class="container-fluid">
+                <div class="row d-flex align-items-center p-3 border-bottom">
+                    <div class="col-md-8">
+                        <h5 class="mb-0">ZEIT API</h5>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="language-selector-global">
+                            <label for="global-lang-select">Language:</label>
+                            <select id="global-lang-select" class="form-control form-control-sm">
+                                <option value="shell_curl">cURL</option>
+                                <option value="javascript_fetch">JavaScript (Fetch)</option>
+                                <option value="node_native">Node.js (HTTP)</option>
+                                <option value="python_requests">Python (Requests)</option>
+                                <option value="go_native">Go</option>
+                                <option value="ruby_native">Ruby</option>
+                                <option value="java_okhttp">Java (OkHttp)</option>
+                                <option value="csharp_restsharp">C# (RestSharp)</option>
+                                <option value="php_curl">PHP (cURL)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-right">
+                    </div>
+                </div>
+
+                <div class="row p-lg-4">
+                    <article class="main-content col-md-12" id="doc-body">
+
+                        <div class="row row-no-padding row-eq-height">
+                            <div class="col-md-6 section">
+                                <div class="api-information" id="v1-integrations-webhooks--id-remove-a-webhook-by-id">
+                                    <div class="heading">
+                                        <div class="name">
+                                            <span class="DELETE method">DELETE</span>
+                                            Remove a webhook by id
+                                        </div>
+                                    </div>
+
+                                    <div class="url">{{baseUrl}}/v1/integrations/webhooks/:id</div>
+
+
+
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 examples">
+                                <div class="examples-section">
+                                    <div class="heading">
+                                        <span>Examples</span>
+                                    </div>
+
+                                    <!-- Request Code (shown once) -->
+                                    <div class="example-request-code">
+                                        <div class="body-heading">REQUEST</div>
+                                        <hr>
+                                        <div class="example-request-code-samples" data-request-id="v1-integrations-webhooks--id-remove-a-webhook-by-id" data-example-index="0">
+                                            <div class="code-sample " data-lang="c_libcurl">
+                                                <pre><code>CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "DELETE");
+curl_easy_setopt(hnd, CURLOPT_URL, "{{baseUrl}}/v1/integrations/webhooks/:id");
+
+CURLcode ret = curl_easy_perform(hnd);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="clojure_clj_http">
+                                                <pre><code>(require '[clj-http.client :as client])
+
+(client/delete "{{baseUrl}}/v1/integrations/webhooks/:id")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="crystal_native">
+                                                <pre><code>require "http/client"
+
+url = "{{baseUrl}}/v1/integrations/webhooks/:id"
+
+response = HTTP::Client.delete url
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_httpclient">
+                                                <pre><code>using System.Net.Http.Headers;
+var client = new HttpClient();
+var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Delete,
+    RequestUri = new Uri("{{baseUrl}}/v1/integrations/webhooks/:id"),
+};
+using (var response = await client.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    var body = await response.Content.ReadAsStringAsync();
+    Console.WriteLine(body);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_restsharp">
+                                                <pre><code>var client = new RestClient("{{baseUrl}}/v1/integrations/webhooks/:id");
+var request = new RestRequest("", Method.Delete);
+var response = client.Execute(request);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="go_native">
+                                                <pre><code>package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "{{baseUrl}}/v1/integrations/webhooks/:id"
+
+	req, _ := http.NewRequest("DELETE", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="http_http1.1">
+                                                <pre><code>DELETE /baseUrl/v1/integrations/webhooks/:id HTTP/1.1
+Host: example.com
+
+</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_asynchttp">
+                                                <pre><code>AsyncHttpClient client = new DefaultAsyncHttpClient();
+client.prepare("DELETE", "{{baseUrl}}/v1/integrations/webhooks/:id")
+  .execute()
+  .toCompletableFuture()
+  .thenAccept(System.out::println)
+  .join();
+
+client.close();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_nethttp">
+                                                <pre><code>HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("{{baseUrl}}/v1/integrations/webhooks/:id"))
+    .method("DELETE", HttpRequest.BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_okhttp">
+                                                <pre><code>OkHttpClient client = new OkHttpClient();
+
+Request request = new Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks/:id")
+  .delete(null)
+  .build();
+
+Response response = client.newCall(request).execute();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_unirest">
+                                                <pre><code>HttpResponse<String> response = Unirest.delete("{{baseUrl}}/v1/integrations/webhooks/:id")
+  .asString();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_xhr">
+                                                <pre><code>const data = null;
+
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener('readystatechange', function () {
+  if (this.readyState === this.DONE) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open('DELETE', '{{baseUrl}}/v1/integrations/webhooks/:id');
+
+xhr.send(data);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_axios">
+                                                <pre><code>import axios from 'axios';
+
+const options = {
+  method: 'DELETE',
+  url: '{{baseUrl}}/v1/integrations/webhooks/:id'
+};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_fetch">
+                                                <pre><code>const url = '{{baseUrl}}/v1/integrations/webhooks/:id';
+const options = {method: 'DELETE'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_jquery">
+                                                <pre><code>const settings = {
+  async: true,
+  crossDomain: true,
+  url: '{{baseUrl}}/v1/integrations/webhooks/:id',
+  method: 'DELETE',
+  headers: {}
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="kotlin_okhttp">
+                                                <pre><code>val client = OkHttpClient()
+
+val request = Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks/:id")
+  .delete(null)
+  .build()
+
+val response = client.newCall(request).execute()</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_native">
+                                                <pre><code>const http = require('https');
+
+const options = {
+  method: 'DELETE',
+  hostname: 'example.com',
+  port: null,
+  path: '/baseUrl/v1/integrations/webhooks/:id',
+  headers: {}
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on('data', function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on('end', function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.end();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_request">
+                                                <pre><code>const request = require('request');
+
+const options = {
+  method: 'DELETE',
+  url: '{{baseUrl}}/v1/integrations/webhooks/:id'
+};
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_unirest">
+                                                <pre><code>const unirest = require('unirest');
+
+const req = unirest('DELETE', '{{baseUrl}}/v1/integrations/webhooks/:id');
+
+req.end(function (res) {
+  if (res.error) throw new Error(res.error);
+
+  console.log(res.body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_axios">
+                                                <pre><code>const axios = require('axios').default;
+
+const options = {
+  method: 'DELETE',
+  url: '{{baseUrl}}/v1/integrations/webhooks/:id'
+};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_fetch">
+                                                <pre><code>const fetch = require('node-fetch');
+
+const url = '{{baseUrl}}/v1/integrations/webhooks/:id';
+const options = {method: 'DELETE'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="objc_nsurlsession">
+                                                <pre><code>#import <Foundation/Foundation.h>
+
+NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"{{baseUrl}}/v1/integrations/webhooks/:id"]
+                                                       cachePolicy:NSURLRequestUseProtocolCachePolicy
+                                                   timeoutInterval:10.0];
+[request setHTTPMethod:@"DELETE"];
+
+NSURLSession *session = [NSURLSession sharedSession];
+NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request
+                                            completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                                                if (error) {
+                                                    NSLog(@"%@", error);
+                                                } else {
+                                                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
+                                                    NSLog(@"%@", httpResponse);
+                                                }
+                                            }];
+[dataTask resume];</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ocaml_cohttp">
+                                                <pre><code>open Cohttp_lwt_unix
+open Cohttp
+open Lwt
+
+let uri = Uri.of_string "{{baseUrl}}/v1/integrations/webhooks/:id" in
+
+Client.call `DELETE uri
+>>= fun (res, body_stream) ->
+  (* Do stuff with the result *)</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_curl">
+                                                <pre><code><?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "{{baseUrl}}/v1/integrations/webhooks/:id",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "DELETE",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_guzzle">
+                                                <pre><code><?php
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('DELETE', '{{baseUrl}}/v1/integrations/webhooks/:id');
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http1">
+                                                <pre><code><?php
+
+$request = new HttpRequest();
+$request->setUrl('{{baseUrl}}/v1/integrations/webhooks/:id');
+$request->setMethod(HTTP_METH_DELETE);
+
+try {
+  $response = $request->send();
+
+  echo $response->getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http2">
+                                                <pre><code><?php
+
+$client = new http\Client;
+$request = new http\Client\Request;
+
+$request->setRequestUrl('{{baseUrl}}/v1/integrations/webhooks/:id');
+$request->setRequestMethod('DELETE');
+$client->enqueue($request)->send();
+$response = $client->getResponse();
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_webrequest">
+                                                <pre><code>$response = Invoke-WebRequest -Uri '{{baseUrl}}/v1/integrations/webhooks/:id' -Method DELETE </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_restmethod">
+                                                <pre><code>$response = Invoke-RestMethod -Uri '{{baseUrl}}/v1/integrations/webhooks/:id' -Method DELETE </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_python3">
+                                                <pre><code>import http.client
+
+conn = http.client.HTTPSConnection("example.com")
+
+conn.request("DELETE", "/baseUrl/v1/integrations/webhooks/:id")
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_requests">
+                                                <pre><code>import requests
+
+url = "{{baseUrl}}/v1/integrations/webhooks/:id"
+
+response = requests.delete(url)
+
+print(response.json())</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="r_httr">
+                                                <pre><code>library(httr)
+
+url <- "{{baseUrl}}/v1/integrations/webhooks/:id"
+
+response <- VERB("DELETE", url, content_type("application/octet-stream"))
+
+content(response, "text")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_native">
+                                                <pre><code>require 'uri'
+require 'net/http'
+
+url = URI("{{baseUrl}}/v1/integrations/webhooks/:id")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Delete.new(url)
+
+response = http.request(request)
+puts response.read_body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_faraday">
+                                                <pre><code>require 'faraday'
+
+conn = Faraday.new(
+  url: 'https://example.com',
+)
+
+response = conn.delete('/baseUrl/v1/integrations/webhooks/:id') do |req|
+end
+
+puts response.status
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="rust_reqwest">
+                                                <pre><code>use std::str::FromStr;
+use reqwest;
+
+#[tokio::main]
+pub async fn main() {
+    let url = "{{baseUrl}}/v1/integrations/webhooks/:id";
+
+    let client = reqwest::Client::new();
+    let response = client.request(reqwest::Method::from_str("DELETE").unwrap(), url)
+        .send()
+        .await;
+
+    let results = response.unwrap()
+        .json::<serde_json::Value>()
+        .await
+        .unwrap();
+
+    dbg!(results);
+}
+</code></pre>
+                                            </div>
+                                            <div class="code-sample active" data-lang="shell_curl">
+                                                <pre><code>curl --request DELETE \
+  --url {{baseUrl}}/v1/integrations/webhooks/:id</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_httpie">
+                                                <pre><code>http DELETE {{baseUrl}}/v1/integrations/webhooks/:id</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_wget">
+                                                <pre><code>wget --quiet \
+  --method DELETE \
+  --output-document \
+  - {{baseUrl}}/v1/integrations/webhooks/:id</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="swift_nsurlsession">
+                                                <pre><code>import Foundation
+
+let request = NSMutableURLRequest(url: NSURL(string: "{{baseUrl}}/v1/integrations/webhooks/:id")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "DELETE"
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Response Status Tabs -->
+                                    <div class="response-tabs" data-request-id="v1-integrations-webhooks--id-remove-a-webhook-by-id">
+                                    </div>
+
+                                    <!-- Response Content (one visible at a time) -->
+                                    <div class="response-content-container" data-request-id="v1-integrations-webhooks--id-remove-a-webhook-by-id">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row row-no-padding row-eq-height">
+                            <div class="col-md-6 section">
+                                <div class="api-information" id="v1-integrations-webhooks-create-a-new-webhook">
+                                    <div class="heading">
+                                        <div class="name">
+                                            <span class="POST method">POST</span>
+                                            Create a new webhook
+                                        </div>
+                                    </div>
+
+                                    <div class="url">{{baseUrl}}/v1/integrations/webhooks</div>
+
+
+
+
+                                    <div class="request-body">
+                                        <div class="body-heading">BODY <span class="body-type">json</span></div>
+                                        <hr>
+                                        <div class="raw-body">
+                                            <pre><code>{
+  &quot;name&quot;: &quot;&quot;,
+  &quot;url&quot;: &quot;&quot;
+}</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 examples">
+                                <div class="examples-section">
+                                    <div class="heading">
+                                        <span>Examples</span>
+                                    </div>
+
+                                    <!-- Request Code (shown once) -->
+                                    <div class="example-request-code">
+                                        <div class="body-heading">REQUEST</div>
+                                        <hr>
+                                        <div class="example-request-code-samples" data-request-id="v1-integrations-webhooks-create-a-new-webhook" data-example-index="0">
+                                            <div class="code-sample " data-lang="c_libcurl">
+                                                <pre><code>CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "POST");
+curl_easy_setopt(hnd, CURLOPT_URL, "{{baseUrl}}/v1/integrations/webhooks");
+
+struct curl_slist *headers = NULL;
+headers = curl_slist_append(headers, "content-type: application/json");
+curl_easy_setopt(hnd, CURLOPT_HTTPHEADER, headers);
+
+curl_easy_setopt(hnd, CURLOPT_POSTFIELDS, "{\n  \"name\": \"\",\n  \"url\": \"\"\n}");
+
+CURLcode ret = curl_easy_perform(hnd);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="clojure_clj_http">
+                                                <pre><code>(require '[clj-http.client :as client])
+
+(client/post "{{baseUrl}}/v1/integrations/webhooks" {:content-type :json
+                                                                     :form-params {:name ""
+                                                                                   :url ""}})</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="crystal_native">
+                                                <pre><code>require "http/client"
+
+url = "{{baseUrl}}/v1/integrations/webhooks"
+headers = HTTP::Headers{
+  "content-type" => "application/json"
+}
+reqBody = "{\n  \"name\": \"\",\n  \"url\": \"\"\n}"
+
+response = HTTP::Client.post url, headers: headers, body: reqBody
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_httpclient">
+                                                <pre><code>using System.Net.Http.Headers;
+var client = new HttpClient();
+var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Post,
+    RequestUri = new Uri("{{baseUrl}}/v1/integrations/webhooks"),
+    Content = new StringContent("{\n  \"name\": \"\",\n  \"url\": \"\"\n}")
+    {
+        Headers =
+        {
+            ContentType = new MediaTypeHeaderValue("application/json")
+        }
+    }
+};
+using (var response = await client.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    var body = await response.Content.ReadAsStringAsync();
+    Console.WriteLine(body);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_restsharp">
+                                                <pre><code>var client = new RestClient("{{baseUrl}}/v1/integrations/webhooks");
+var request = new RestRequest("", Method.Post);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "{\n  \"name\": \"\",\n  \"url\": \"\"\n}", ParameterType.RequestBody);
+var response = client.Execute(request);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="go_native">
+                                                <pre><code>package main
+
+import (
+	"fmt"
+	"strings"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "{{baseUrl}}/v1/integrations/webhooks"
+
+	payload := strings.NewReader("{\n  \"name\": \"\",\n  \"url\": \"\"\n}")
+
+	req, _ := http.NewRequest("POST", url, payload)
+
+	req.Header.Add("content-type", "application/json")
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="http_http1.1">
+                                                <pre><code>POST /baseUrl/v1/integrations/webhooks HTTP/1.1
+Content-Type: application/json
+Host: example.com
+Content-Length: 29
+
+{
+  "name": "",
+  "url": ""
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_asynchttp">
+                                                <pre><code>AsyncHttpClient client = new DefaultAsyncHttpClient();
+client.prepare("POST", "{{baseUrl}}/v1/integrations/webhooks")
+  .setHeader("content-type", "application/json")
+  .setBody("{\n  \"name\": \"\",\n  \"url\": \"\"\n}")
+  .execute()
+  .toCompletableFuture()
+  .thenAccept(System.out::println)
+  .join();
+
+client.close();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_nethttp">
+                                                <pre><code>HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("{{baseUrl}}/v1/integrations/webhooks"))
+    .header("content-type", "application/json")
+    .method("POST", HttpRequest.BodyPublishers.ofString("{\n  \"name\": \"\",\n  \"url\": \"\"\n}"))
+    .build();
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_okhttp">
+                                                <pre><code>OkHttpClient client = new OkHttpClient();
+
+MediaType mediaType = MediaType.parse("application/json");
+RequestBody body = RequestBody.create(mediaType, "{\n  \"name\": \"\",\n  \"url\": \"\"\n}");
+Request request = new Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks")
+  .post(body)
+  .addHeader("content-type", "application/json")
+  .build();
+
+Response response = client.newCall(request).execute();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_unirest">
+                                                <pre><code>HttpResponse<String> response = Unirest.post("{{baseUrl}}/v1/integrations/webhooks")
+  .header("content-type", "application/json")
+  .body("{\n  \"name\": \"\",\n  \"url\": \"\"\n}")
+  .asString();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_xhr">
+                                                <pre><code>const data = JSON.stringify({
+  name: '',
+  url: ''
+});
+
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener('readystatechange', function () {
+  if (this.readyState === this.DONE) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open('POST', '{{baseUrl}}/v1/integrations/webhooks');
+xhr.setRequestHeader('content-type', 'application/json');
+
+xhr.send(data);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_axios">
+                                                <pre><code>import axios from 'axios';
+
+const options = {
+  method: 'POST',
+  url: '{{baseUrl}}/v1/integrations/webhooks',
+  headers: {'content-type': 'application/json'},
+  data: {name: '', url: ''}
+};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_fetch">
+                                                <pre><code>const url = '{{baseUrl}}/v1/integrations/webhooks';
+const options = {
+  method: 'POST',
+  headers: {'content-type': 'application/json'},
+  body: '{"name":"","url":""}'
+};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_jquery">
+                                                <pre><code>const settings = {
+  async: true,
+  crossDomain: true,
+  url: '{{baseUrl}}/v1/integrations/webhooks',
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json'
+  },
+  processData: false,
+  data: '{\n  "name": "",\n  "url": ""\n}'
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="kotlin_okhttp">
+                                                <pre><code>val client = OkHttpClient()
+
+val mediaType = MediaType.parse("application/json")
+val body = RequestBody.create(mediaType, "{\n  \"name\": \"\",\n  \"url\": \"\"\n}")
+val request = Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks")
+  .post(body)
+  .addHeader("content-type", "application/json")
+  .build()
+
+val response = client.newCall(request).execute()</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_native">
+                                                <pre><code>const http = require('https');
+
+const options = {
+  method: 'POST',
+  hostname: 'example.com',
+  port: null,
+  path: '/baseUrl/v1/integrations/webhooks',
+  headers: {
+    'content-type': 'application/json'
+  }
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on('data', function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on('end', function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.write(JSON.stringify({name: '', url: ''}));
+req.end();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_request">
+                                                <pre><code>const request = require('request');
+
+const options = {
+  method: 'POST',
+  url: '{{baseUrl}}/v1/integrations/webhooks',
+  headers: {'content-type': 'application/json'},
+  body: {name: '', url: ''},
+  json: true
+};
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_unirest">
+                                                <pre><code>const unirest = require('unirest');
+
+const req = unirest('POST', '{{baseUrl}}/v1/integrations/webhooks');
+
+req.headers({
+  'content-type': 'application/json'
+});
+
+req.type('json');
+req.send({
+  name: '',
+  url: ''
+});
+
+req.end(function (res) {
+  if (res.error) throw new Error(res.error);
+
+  console.log(res.body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_axios">
+                                                <pre><code>const axios = require('axios').default;
+
+const options = {
+  method: 'POST',
+  url: '{{baseUrl}}/v1/integrations/webhooks',
+  headers: {'content-type': 'application/json'},
+  data: {name: '', url: ''}
+};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_fetch">
+                                                <pre><code>const fetch = require('node-fetch');
+
+const url = '{{baseUrl}}/v1/integrations/webhooks';
+const options = {
+  method: 'POST',
+  headers: {'content-type': 'application/json'},
+  body: '{"name":"","url":""}'
+};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="objc_nsurlsession">
+                                                <pre><code>#import <Foundation/Foundation.h>
+
+NSDictionary *headers = @{ @"content-type": @"application/json" };
+NSDictionary *parameters = @{ @"name": @"",
+                              @"url": @"" };
+
+NSData *postData = [NSJSONSerialization dataWithJSONObject:parameters options:0 error:nil];
+
+NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"{{baseUrl}}/v1/integrations/webhooks"]
+                                                       cachePolicy:NSURLRequestUseProtocolCachePolicy
+                                                   timeoutInterval:10.0];
+[request setHTTPMethod:@"POST"];
+[request setAllHTTPHeaderFields:headers];
+[request setHTTPBody:postData];
+
+NSURLSession *session = [NSURLSession sharedSession];
+NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request
+                                            completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                                                if (error) {
+                                                    NSLog(@"%@", error);
+                                                } else {
+                                                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
+                                                    NSLog(@"%@", httpResponse);
+                                                }
+                                            }];
+[dataTask resume];</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ocaml_cohttp">
+                                                <pre><code>open Cohttp_lwt_unix
+open Cohttp
+open Lwt
+
+let uri = Uri.of_string "{{baseUrl}}/v1/integrations/webhooks" in
+let headers = Header.add (Header.init ()) "content-type" "application/json" in
+let body = Cohttp_lwt_body.of_string "{\n  \"name\": \"\",\n  \"url\": \"\"\n}" in
+
+Client.call ~headers ~body `POST uri
+>>= fun (res, body_stream) ->
+  (* Do stuff with the result *)</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_curl">
+                                                <pre><code><?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "{{baseUrl}}/v1/integrations/webhooks",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => json_encode([
+    'name' => '',
+    'url' => ''
+  ]),
+  CURLOPT_HTTPHEADER => [
+    "content-type: application/json"
+  ],
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_guzzle">
+                                                <pre><code><?php
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('POST', '{{baseUrl}}/v1/integrations/webhooks', [
+  'body' => '{
+  "name": "",
+  "url": ""
+}',
+  'headers' => [
+    'content-type' => 'application/json',
+  ],
+]);
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http1">
+                                                <pre><code><?php
+
+$request = new HttpRequest();
+$request->setUrl('{{baseUrl}}/v1/integrations/webhooks');
+$request->setMethod(HTTP_METH_POST);
+
+$request->setHeaders([
+  'content-type' => 'application/json'
+]);
+
+$request->setContentType('application/json');
+$request->setBody(json_encode([
+  'name' => '',
+  'url' => ''
+]));
+
+try {
+  $response = $request->send();
+
+  echo $response->getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http2">
+                                                <pre><code><?php
+
+$client = new http\Client;
+$request = new http\Client\Request;
+
+$body = new http\Message\Body;
+$body->append(json_encode([
+  'name' => '',
+  'url' => ''
+]));
+$request->setRequestUrl('{{baseUrl}}/v1/integrations/webhooks');
+$request->setRequestMethod('POST');
+$request->setBody($body);
+
+$request->setHeaders([
+  'content-type' => 'application/json'
+]);
+
+$client->enqueue($request)->send();
+$response = $client->getResponse();
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_webrequest">
+                                                <pre><code>$headers=@{}
+$headers.Add("content-type", "application/json")
+$response = Invoke-WebRequest -Uri '{{baseUrl}}/v1/integrations/webhooks' -Method POST -Headers $headers -ContentType 'application/json' -Body '{
+  "name": "",
+  "url": ""
+}'</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_restmethod">
+                                                <pre><code>$headers=@{}
+$headers.Add("content-type", "application/json")
+$response = Invoke-RestMethod -Uri '{{baseUrl}}/v1/integrations/webhooks' -Method POST -Headers $headers -ContentType 'application/json' -Body '{
+  "name": "",
+  "url": ""
+}'</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_python3">
+                                                <pre><code>import http.client
+
+conn = http.client.HTTPSConnection("example.com")
+
+payload = "{\n  \"name\": \"\",\n  \"url\": \"\"\n}"
+
+headers = { 'content-type': "application/json" }
+
+conn.request("POST", "/baseUrl/v1/integrations/webhooks", payload, headers)
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_requests">
+                                                <pre><code>import requests
+
+url = "{{baseUrl}}/v1/integrations/webhooks"
+
+payload = {
+    "name": "",
+    "url": ""
+}
+headers = {"content-type": "application/json"}
+
+response = requests.post(url, json=payload, headers=headers)
+
+print(response.json())</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="r_httr">
+                                                <pre><code>library(httr)
+
+url <- "{{baseUrl}}/v1/integrations/webhooks"
+
+payload <- "{\n  \"name\": \"\",\n  \"url\": \"\"\n}"
+
+encode <- "json"
+
+response <- VERB("POST", url, body = payload, content_type("application/json"), encode = encode)
+
+content(response, "text")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_native">
+                                                <pre><code>require 'uri'
+require 'net/http'
+
+url = URI("{{baseUrl}}/v1/integrations/webhooks")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Post.new(url)
+request["content-type"] = 'application/json'
+request.body = "{\n  \"name\": \"\",\n  \"url\": \"\"\n}"
+
+response = http.request(request)
+puts response.read_body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_faraday">
+                                                <pre><code>require 'faraday'
+
+conn = Faraday.new(
+  url: 'https://example.com',
+  headers: {'Content-Type' => 'application/json'}
+)
+
+response = conn.post('/baseUrl/v1/integrations/webhooks') do |req|
+  req.body = "{\n  \"name\": \"\",\n  \"url\": \"\"\n}"
+end
+
+puts response.status
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="rust_reqwest">
+                                                <pre><code>use serde_json::json;
+use reqwest;
+
+#[tokio::main]
+pub async fn main() {
+    let url = "{{baseUrl}}/v1/integrations/webhooks";
+
+    let payload = json!({
+        "name": "",
+        "url": ""
+    });
+
+    let mut headers = reqwest::header::HeaderMap::new();
+    headers.insert("content-type", "application/json".parse().unwrap());
+
+    let client = reqwest::Client::new();
+    let response = client.post(url)
+        .headers(headers)
+        .json(&payload)
+        .send()
+        .await;
+
+    let results = response.unwrap()
+        .json::<serde_json::Value>()
+        .await
+        .unwrap();
+
+    dbg!(results);
+}
+</code></pre>
+                                            </div>
+                                            <div class="code-sample active" data-lang="shell_curl">
+                                                <pre><code>curl --request POST \
+  --url {{baseUrl}}/v1/integrations/webhooks \
+  --header 'content-type: application/json' \
+  --data '{
+  "name": "",
+  "url": ""
+}'</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_httpie">
+                                                <pre><code>echo '{
+  "name": "",
+  "url": ""
+}' |  \
+  http POST {{baseUrl}}/v1/integrations/webhooks \
+  content-type:application/json</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_wget">
+                                                <pre><code>wget --quiet \
+  --method POST \
+  --header 'content-type: application/json' \
+  --body-data '{\n  "name": "",\n  "url": ""\n}' \
+  --output-document \
+  - {{baseUrl}}/v1/integrations/webhooks</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="swift_nsurlsession">
+                                                <pre><code>import Foundation
+
+let headers = ["content-type": "application/json"]
+let parameters = [
+  "name": "",
+  "url": ""
+] as [String : Any]
+
+let postData = JSONSerialization.data(withJSONObject: parameters, options: [])
+
+let request = NSMutableURLRequest(url: NSURL(string: "{{baseUrl}}/v1/integrations/webhooks")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "POST"
+request.allHTTPHeaderFields = headers
+request.httpBody = postData as Data
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Response Status Tabs -->
+                                    <div class="response-tabs" data-request-id="v1-integrations-webhooks-create-a-new-webhook">
+                                    </div>
+
+                                    <!-- Response Content (one visible at a time) -->
+                                    <div class="response-content-container" data-request-id="v1-integrations-webhooks-create-a-new-webhook">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row row-no-padding row-eq-height">
+                            <div class="col-md-6 section">
+                                <div class="api-information" id="v1-integrations-webhooks-get-a-list-of-existent-webhooks">
+                                    <div class="heading">
+                                        <div class="name">
+                                            <span class="GET method">GET</span>
+                                            Get a list of existent webhooks
+                                        </div>
+                                    </div>
+
+                                    <div class="url">{{baseUrl}}/v1/integrations/webhooks</div>
+
+
+
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 examples">
+                                <div class="examples-section">
+                                    <div class="heading">
+                                        <span>Examples</span>
+                                    </div>
+
+                                    <!-- Request Code (shown once) -->
+                                    <div class="example-request-code">
+                                        <div class="body-heading">REQUEST</div>
+                                        <hr>
+                                        <div class="example-request-code-samples" data-request-id="v1-integrations-webhooks-get-a-list-of-existent-webhooks" data-example-index="0">
+                                            <div class="code-sample " data-lang="c_libcurl">
+                                                <pre><code>CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "GET");
+curl_easy_setopt(hnd, CURLOPT_URL, "{{baseUrl}}/v1/integrations/webhooks");
+
+CURLcode ret = curl_easy_perform(hnd);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="clojure_clj_http">
+                                                <pre><code>(require '[clj-http.client :as client])
+
+(client/get "{{baseUrl}}/v1/integrations/webhooks")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="crystal_native">
+                                                <pre><code>require "http/client"
+
+url = "{{baseUrl}}/v1/integrations/webhooks"
+
+response = HTTP::Client.get url
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_httpclient">
+                                                <pre><code>using System.Net.Http.Headers;
+var client = new HttpClient();
+var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Get,
+    RequestUri = new Uri("{{baseUrl}}/v1/integrations/webhooks"),
+};
+using (var response = await client.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    var body = await response.Content.ReadAsStringAsync();
+    Console.WriteLine(body);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_restsharp">
+                                                <pre><code>var client = new RestClient("{{baseUrl}}/v1/integrations/webhooks");
+var request = new RestRequest("", Method.Get);
+var response = client.Execute(request);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="go_native">
+                                                <pre><code>package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "{{baseUrl}}/v1/integrations/webhooks"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="http_http1.1">
+                                                <pre><code>GET /baseUrl/v1/integrations/webhooks HTTP/1.1
+Host: example.com
+
+</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_asynchttp">
+                                                <pre><code>AsyncHttpClient client = new DefaultAsyncHttpClient();
+client.prepare("GET", "{{baseUrl}}/v1/integrations/webhooks")
+  .execute()
+  .toCompletableFuture()
+  .thenAccept(System.out::println)
+  .join();
+
+client.close();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_nethttp">
+                                                <pre><code>HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("{{baseUrl}}/v1/integrations/webhooks"))
+    .method("GET", HttpRequest.BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_okhttp">
+                                                <pre><code>OkHttpClient client = new OkHttpClient();
+
+Request request = new Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks")
+  .get()
+  .build();
+
+Response response = client.newCall(request).execute();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_unirest">
+                                                <pre><code>HttpResponse<String> response = Unirest.get("{{baseUrl}}/v1/integrations/webhooks")
+  .asString();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_xhr">
+                                                <pre><code>const data = null;
+
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener('readystatechange', function () {
+  if (this.readyState === this.DONE) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open('GET', '{{baseUrl}}/v1/integrations/webhooks');
+
+xhr.send(data);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_axios">
+                                                <pre><code>import axios from 'axios';
+
+const options = {method: 'GET', url: '{{baseUrl}}/v1/integrations/webhooks'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_fetch">
+                                                <pre><code>const url = '{{baseUrl}}/v1/integrations/webhooks';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_jquery">
+                                                <pre><code>const settings = {
+  async: true,
+  crossDomain: true,
+  url: '{{baseUrl}}/v1/integrations/webhooks',
+  method: 'GET',
+  headers: {}
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="kotlin_okhttp">
+                                                <pre><code>val client = OkHttpClient()
+
+val request = Request.Builder()
+  .url("{{baseUrl}}/v1/integrations/webhooks")
+  .get()
+  .build()
+
+val response = client.newCall(request).execute()</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_native">
+                                                <pre><code>const http = require('https');
+
+const options = {
+  method: 'GET',
+  hostname: 'example.com',
+  port: null,
+  path: '/baseUrl/v1/integrations/webhooks',
+  headers: {}
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on('data', function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on('end', function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.end();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_request">
+                                                <pre><code>const request = require('request');
+
+const options = {method: 'GET', url: '{{baseUrl}}/v1/integrations/webhooks'};
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_unirest">
+                                                <pre><code>const unirest = require('unirest');
+
+const req = unirest('GET', '{{baseUrl}}/v1/integrations/webhooks');
+
+req.end(function (res) {
+  if (res.error) throw new Error(res.error);
+
+  console.log(res.body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_axios">
+                                                <pre><code>const axios = require('axios').default;
+
+const options = {method: 'GET', url: '{{baseUrl}}/v1/integrations/webhooks'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_fetch">
+                                                <pre><code>const fetch = require('node-fetch');
+
+const url = '{{baseUrl}}/v1/integrations/webhooks';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="objc_nsurlsession">
+                                                <pre><code>#import <Foundation/Foundation.h>
+
+NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"{{baseUrl}}/v1/integrations/webhooks"]
+                                                       cachePolicy:NSURLRequestUseProtocolCachePolicy
+                                                   timeoutInterval:10.0];
+[request setHTTPMethod:@"GET"];
+
+NSURLSession *session = [NSURLSession sharedSession];
+NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request
+                                            completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                                                if (error) {
+                                                    NSLog(@"%@", error);
+                                                } else {
+                                                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
+                                                    NSLog(@"%@", httpResponse);
+                                                }
+                                            }];
+[dataTask resume];</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ocaml_cohttp">
+                                                <pre><code>open Cohttp_lwt_unix
+open Cohttp
+open Lwt
+
+let uri = Uri.of_string "{{baseUrl}}/v1/integrations/webhooks" in
+
+Client.call `GET uri
+>>= fun (res, body_stream) ->
+  (* Do stuff with the result *)</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_curl">
+                                                <pre><code><?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "{{baseUrl}}/v1/integrations/webhooks",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_guzzle">
+                                                <pre><code><?php
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('GET', '{{baseUrl}}/v1/integrations/webhooks');
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http1">
+                                                <pre><code><?php
+
+$request = new HttpRequest();
+$request->setUrl('{{baseUrl}}/v1/integrations/webhooks');
+$request->setMethod(HTTP_METH_GET);
+
+try {
+  $response = $request->send();
+
+  echo $response->getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http2">
+                                                <pre><code><?php
+
+$client = new http\Client;
+$request = new http\Client\Request;
+
+$request->setRequestUrl('{{baseUrl}}/v1/integrations/webhooks');
+$request->setRequestMethod('GET');
+$client->enqueue($request)->send();
+$response = $client->getResponse();
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_webrequest">
+                                                <pre><code>$response = Invoke-WebRequest -Uri '{{baseUrl}}/v1/integrations/webhooks' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_restmethod">
+                                                <pre><code>$response = Invoke-RestMethod -Uri '{{baseUrl}}/v1/integrations/webhooks' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_python3">
+                                                <pre><code>import http.client
+
+conn = http.client.HTTPSConnection("example.com")
+
+conn.request("GET", "/baseUrl/v1/integrations/webhooks")
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_requests">
+                                                <pre><code>import requests
+
+url = "{{baseUrl}}/v1/integrations/webhooks"
+
+response = requests.get(url)
+
+print(response.json())</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="r_httr">
+                                                <pre><code>library(httr)
+
+url <- "{{baseUrl}}/v1/integrations/webhooks"
+
+response <- VERB("GET", url, content_type("application/octet-stream"))
+
+content(response, "text")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_native">
+                                                <pre><code>require 'uri'
+require 'net/http'
+
+url = URI("{{baseUrl}}/v1/integrations/webhooks")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+
+response = http.request(request)
+puts response.read_body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_faraday">
+                                                <pre><code>require 'faraday'
+
+conn = Faraday.new(
+  url: 'https://example.com',
+)
+
+response = conn.get('/baseUrl/v1/integrations/webhooks') do |req|
+end
+
+puts response.status
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="rust_reqwest">
+                                                <pre><code>use reqwest;
+
+#[tokio::main]
+pub async fn main() {
+    let url = "{{baseUrl}}/v1/integrations/webhooks";
+
+    let client = reqwest::Client::new();
+    let response = client.get(url)
+        .send()
+        .await;
+
+    let results = response.unwrap()
+        .json::<serde_json::Value>()
+        .await
+        .unwrap();
+
+    dbg!(results);
+}
+</code></pre>
+                                            </div>
+                                            <div class="code-sample active" data-lang="shell_curl">
+                                                <pre><code>curl --request GET \
+  --url {{baseUrl}}/v1/integrations/webhooks</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_httpie">
+                                                <pre><code>http GET {{baseUrl}}/v1/integrations/webhooks</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_wget">
+                                                <pre><code>wget --quiet \
+  --method GET \
+  --output-document \
+  - {{baseUrl}}/v1/integrations/webhooks</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="swift_nsurlsession">
+                                                <pre><code>import Foundation
+
+let request = NSMutableURLRequest(url: NSURL(string: "{{baseUrl}}/v1/integrations/webhooks")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "GET"
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Response Status Tabs -->
+                                    <div class="response-tabs" data-request-id="v1-integrations-webhooks-get-a-list-of-existent-webhooks">
+                                    </div>
+
+                                    <!-- Response Content (one visible at a time) -->
+                                    <div class="response-content-container" data-request-id="v1-integrations-webhooks-get-a-list-of-existent-webhooks">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row row-no-padding row-eq-height">
+                            <div class="col-md-6 section">
+                                <div class="api-information" id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                    <div class="heading">
+                                        <div class="name">
+                                            <span class="GET method">GET</span>
+                                            Get a domain for the authenticated user by name
+                                        </div>
+                                    </div>
+
+                                    <div class="url">{{baseUrl}}/v4/domains/:name</div>
+
+
+
+                                    <div class="request-body">
+                                        <div class="body-heading">QUERY PARAMS</div>
+                                        <hr>
+                                        <div class="param row">
+                                            <div class="name col-md-3">name</div>
+                                            <div class="value col-md-9"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 examples">
+                                <div class="examples-section">
+                                    <div class="heading">
+                                        <span>Examples</span>
+                                    </div>
+
+                                    <!-- Request Code (shown once) -->
+                                    <div class="example-request-code">
+                                        <div class="body-heading">REQUEST</div>
+                                        <hr>
+                                        <div class="example-request-code-samples" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name" data-example-index="0">
+                                            <div class="code-sample " data-lang="c_libcurl">
+                                                <pre><code>CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "GET");
+curl_easy_setopt(hnd, CURLOPT_URL, "{{baseUrl}}/v4/domains/:name");
+
+CURLcode ret = curl_easy_perform(hnd);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="clojure_clj_http">
+                                                <pre><code>(require '[clj-http.client :as client])
+
+(client/get "{{baseUrl}}/v4/domains/:name")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="crystal_native">
+                                                <pre><code>require "http/client"
+
+url = "{{baseUrl}}/v4/domains/:name"
+
+response = HTTP::Client.get url
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_httpclient">
+                                                <pre><code>using System.Net.Http.Headers;
+var client = new HttpClient();
+var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Get,
+    RequestUri = new Uri("{{baseUrl}}/v4/domains/:name"),
+};
+using (var response = await client.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    var body = await response.Content.ReadAsStringAsync();
+    Console.WriteLine(body);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_restsharp">
+                                                <pre><code>var client = new RestClient("{{baseUrl}}/v4/domains/:name");
+var request = new RestRequest("", Method.Get);
+var response = client.Execute(request);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="go_native">
+                                                <pre><code>package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "{{baseUrl}}/v4/domains/:name"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="http_http1.1">
+                                                <pre><code>GET /baseUrl/v4/domains/:name HTTP/1.1
+Host: example.com
+
+</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_asynchttp">
+                                                <pre><code>AsyncHttpClient client = new DefaultAsyncHttpClient();
+client.prepare("GET", "{{baseUrl}}/v4/domains/:name")
+  .execute()
+  .toCompletableFuture()
+  .thenAccept(System.out::println)
+  .join();
+
+client.close();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_nethttp">
+                                                <pre><code>HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("{{baseUrl}}/v4/domains/:name"))
+    .method("GET", HttpRequest.BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_okhttp">
+                                                <pre><code>OkHttpClient client = new OkHttpClient();
+
+Request request = new Request.Builder()
+  .url("{{baseUrl}}/v4/domains/:name")
+  .get()
+  .build();
+
+Response response = client.newCall(request).execute();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_unirest">
+                                                <pre><code>HttpResponse<String> response = Unirest.get("{{baseUrl}}/v4/domains/:name")
+  .asString();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_xhr">
+                                                <pre><code>const data = null;
+
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener('readystatechange', function () {
+  if (this.readyState === this.DONE) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open('GET', '{{baseUrl}}/v4/domains/:name');
+
+xhr.send(data);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_axios">
+                                                <pre><code>import axios from 'axios';
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains/:name'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_fetch">
+                                                <pre><code>const url = '{{baseUrl}}/v4/domains/:name';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_jquery">
+                                                <pre><code>const settings = {
+  async: true,
+  crossDomain: true,
+  url: '{{baseUrl}}/v4/domains/:name',
+  method: 'GET',
+  headers: {}
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="kotlin_okhttp">
+                                                <pre><code>val client = OkHttpClient()
+
+val request = Request.Builder()
+  .url("{{baseUrl}}/v4/domains/:name")
+  .get()
+  .build()
+
+val response = client.newCall(request).execute()</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_native">
+                                                <pre><code>const http = require('https');
+
+const options = {
+  method: 'GET',
+  hostname: 'example.com',
+  port: null,
+  path: '/baseUrl/v4/domains/:name',
+  headers: {}
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on('data', function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on('end', function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.end();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_request">
+                                                <pre><code>const request = require('request');
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains/:name'};
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_unirest">
+                                                <pre><code>const unirest = require('unirest');
+
+const req = unirest('GET', '{{baseUrl}}/v4/domains/:name');
+
+req.end(function (res) {
+  if (res.error) throw new Error(res.error);
+
+  console.log(res.body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_axios">
+                                                <pre><code>const axios = require('axios').default;
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains/:name'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_fetch">
+                                                <pre><code>const fetch = require('node-fetch');
+
+const url = '{{baseUrl}}/v4/domains/:name';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="objc_nsurlsession">
+                                                <pre><code>#import <Foundation/Foundation.h>
+
+NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"{{baseUrl}}/v4/domains/:name"]
+                                                       cachePolicy:NSURLRequestUseProtocolCachePolicy
+                                                   timeoutInterval:10.0];
+[request setHTTPMethod:@"GET"];
+
+NSURLSession *session = [NSURLSession sharedSession];
+NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request
+                                            completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                                                if (error) {
+                                                    NSLog(@"%@", error);
+                                                } else {
+                                                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
+                                                    NSLog(@"%@", httpResponse);
+                                                }
+                                            }];
+[dataTask resume];</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ocaml_cohttp">
+                                                <pre><code>open Cohttp_lwt_unix
+open Cohttp
+open Lwt
+
+let uri = Uri.of_string "{{baseUrl}}/v4/domains/:name" in
+
+Client.call `GET uri
+>>= fun (res, body_stream) ->
+  (* Do stuff with the result *)</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_curl">
+                                                <pre><code><?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "{{baseUrl}}/v4/domains/:name",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_guzzle">
+                                                <pre><code><?php
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('GET', '{{baseUrl}}/v4/domains/:name');
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http1">
+                                                <pre><code><?php
+
+$request = new HttpRequest();
+$request->setUrl('{{baseUrl}}/v4/domains/:name');
+$request->setMethod(HTTP_METH_GET);
+
+try {
+  $response = $request->send();
+
+  echo $response->getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http2">
+                                                <pre><code><?php
+
+$client = new http\Client;
+$request = new http\Client\Request;
+
+$request->setRequestUrl('{{baseUrl}}/v4/domains/:name');
+$request->setRequestMethod('GET');
+$client->enqueue($request)->send();
+$response = $client->getResponse();
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_webrequest">
+                                                <pre><code>$response = Invoke-WebRequest -Uri '{{baseUrl}}/v4/domains/:name' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_restmethod">
+                                                <pre><code>$response = Invoke-RestMethod -Uri '{{baseUrl}}/v4/domains/:name' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_python3">
+                                                <pre><code>import http.client
+
+conn = http.client.HTTPSConnection("example.com")
+
+conn.request("GET", "/baseUrl/v4/domains/:name")
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_requests">
+                                                <pre><code>import requests
+
+url = "{{baseUrl}}/v4/domains/:name"
+
+response = requests.get(url)
+
+print(response.json())</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="r_httr">
+                                                <pre><code>library(httr)
+
+url <- "{{baseUrl}}/v4/domains/:name"
+
+response <- VERB("GET", url, content_type("application/octet-stream"))
+
+content(response, "text")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_native">
+                                                <pre><code>require 'uri'
+require 'net/http'
+
+url = URI("{{baseUrl}}/v4/domains/:name")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+
+response = http.request(request)
+puts response.read_body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_faraday">
+                                                <pre><code>require 'faraday'
+
+conn = Faraday.new(
+  url: 'https://example.com',
+)
+
+response = conn.get('/baseUrl/v4/domains/:name') do |req|
+end
+
+puts response.status
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="rust_reqwest">
+                                                <pre><code>use reqwest;
+
+#[tokio::main]
+pub async fn main() {
+    let url = "{{baseUrl}}/v4/domains/:name";
+
+    let client = reqwest::Client::new();
+    let response = client.get(url)
+        .send()
+        .await;
+
+    let results = response.unwrap()
+        .json::<serde_json::Value>()
+        .await
+        .unwrap();
+
+    dbg!(results);
+}
+</code></pre>
+                                            </div>
+                                            <div class="code-sample active" data-lang="shell_curl">
+                                                <pre><code>curl --request GET \
+  --url {{baseUrl}}/v4/domains/:name</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_httpie">
+                                                <pre><code>http GET {{baseUrl}}/v4/domains/:name</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_wget">
+                                                <pre><code>wget --quiet \
+  --method GET \
+  --output-document \
+  - {{baseUrl}}/v4/domains/:name</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="swift_nsurlsession">
+                                                <pre><code>import Foundation
+
+let request = NSMutableURLRequest(url: NSURL(string: "{{baseUrl}}/v4/domains/:name")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "GET"
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Response Status Tabs -->
+                                    <div class="response-tabs" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                        <button class="response-tab active" data-response-index="0" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                            <span class="response-status status-200">200 OK</span>
+                                        </button>
+                                        <button class="response-tab " data-response-index="1" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                            <span class="response-status status-404">404 Not Found</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Response Content (one visible at a time) -->
+                                    <div class="response-content-container" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                        <div class="response-content active" data-response-index="0" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                            <div class="response-headers">
+                                                <div class="body-heading">RESPONSE HEADERS</div>
+                                                <hr>
+                                                <div class="param row">
+                                                    <div class="name col-md-4">Content-Type</div>
+                                                    <div class="value col-md-8">application/json</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="response-body">
+                                                <div class="body-heading">RESPONSE BODY <span class="body-type">json</span></div>
+                                                <hr>
+                                                <pre><code class="language-json">{
+  "domain": {
+    "id": "EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1",
+    "name": "my-zeit-domain.website",
+    "serviceType": "external",
+    "nsVerifiedAt": null,
+    "txtVerifiedAt": null,
+    "cdnEnabled": false,
+    "createdAt": 1544658552174,
+    "expiresAt": null,
+    "boughtAt": null,
+    "verificationRecord": "YMc9dEJKbAncYtTqSH8dp1j5NXycfEzyjkzBJ3m3UGwR43",
+    "verified": false,
+    "nameservers": [
+      "ns1.nameserver.net",
+      "ns2.nameserver.net"
+    ],
+    "intendedNameservers": [
+      "a.zeit-world.co.uk",
+      "c.zeit-world.org",
+      "d.zeit-world.com",
+      "f.zeit-world.net"
+    ],
+    "creator": {
+      "id": "ZspSRT4ljIEEmMHgoDwKWDei",
+      "customerId": "cus_COxSxT1ysva5Xa",
+      "username": "zeit_user",
+      "email": "demo@zeit.co"
+    },
+    "suffix": false,
+    "aliases": [],
+    "certs": []
+  }
+}</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="response-content " data-response-index="1" data-request-id="v4-domains--name--get-a-domain-for-the-authenticated-user-by-name">
+                                            <div class="response-headers">
+                                                <div class="body-heading">RESPONSE HEADERS</div>
+                                                <hr>
+                                                <div class="param row">
+                                                    <div class="name col-md-4">Content-Type</div>
+                                                    <div class="value col-md-8">application/json</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="response-body">
+                                                <div class="body-heading">RESPONSE BODY <span class="body-type">json</span></div>
+                                                <hr>
+                                                <pre><code class="language-json">{
+  "error": {
+    "code": "not_found",
+    "message": "The domain with name zeit.rocks could not be found",
+    "name": "zeit.rocks"
+  }
+}</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row row-no-padding row-eq-height">
+                            <div class="col-md-6 section">
+                                <div class="api-information" id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-">
+                                    <div class="heading">
+                                        <div class="name">
+                                            <span class="GET method">GET</span>
+                                            Gets a list of domains registered for the authenticating user.
+                                        </div>
+                                    </div>
+
+                                    <div class="url">{{baseUrl}}/v4/domains</div>
+
+
+
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 examples">
+                                <div class="examples-section">
+                                    <div class="heading">
+                                        <span>Examples</span>
+                                    </div>
+
+                                    <!-- Request Code (shown once) -->
+                                    <div class="example-request-code">
+                                        <div class="body-heading">REQUEST</div>
+                                        <hr>
+                                        <div class="example-request-code-samples" data-request-id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-" data-example-index="0">
+                                            <div class="code-sample " data-lang="c_libcurl">
+                                                <pre><code>CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "GET");
+curl_easy_setopt(hnd, CURLOPT_URL, "{{baseUrl}}/v4/domains");
+
+CURLcode ret = curl_easy_perform(hnd);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="clojure_clj_http">
+                                                <pre><code>(require '[clj-http.client :as client])
+
+(client/get "{{baseUrl}}/v4/domains")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="crystal_native">
+                                                <pre><code>require "http/client"
+
+url = "{{baseUrl}}/v4/domains"
+
+response = HTTP::Client.get url
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_httpclient">
+                                                <pre><code>using System.Net.Http.Headers;
+var client = new HttpClient();
+var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Get,
+    RequestUri = new Uri("{{baseUrl}}/v4/domains"),
+};
+using (var response = await client.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    var body = await response.Content.ReadAsStringAsync();
+    Console.WriteLine(body);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="csharp_restsharp">
+                                                <pre><code>var client = new RestClient("{{baseUrl}}/v4/domains");
+var request = new RestRequest("", Method.Get);
+var response = client.Execute(request);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="go_native">
+                                                <pre><code>package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "{{baseUrl}}/v4/domains"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="http_http1.1">
+                                                <pre><code>GET /baseUrl/v4/domains HTTP/1.1
+Host: example.com
+
+</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_asynchttp">
+                                                <pre><code>AsyncHttpClient client = new DefaultAsyncHttpClient();
+client.prepare("GET", "{{baseUrl}}/v4/domains")
+  .execute()
+  .toCompletableFuture()
+  .thenAccept(System.out::println)
+  .join();
+
+client.close();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_nethttp">
+                                                <pre><code>HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("{{baseUrl}}/v4/domains"))
+    .method("GET", HttpRequest.BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_okhttp">
+                                                <pre><code>OkHttpClient client = new OkHttpClient();
+
+Request request = new Request.Builder()
+  .url("{{baseUrl}}/v4/domains")
+  .get()
+  .build();
+
+Response response = client.newCall(request).execute();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="java_unirest">
+                                                <pre><code>HttpResponse<String> response = Unirest.get("{{baseUrl}}/v4/domains")
+  .asString();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_xhr">
+                                                <pre><code>const data = null;
+
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener('readystatechange', function () {
+  if (this.readyState === this.DONE) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open('GET', '{{baseUrl}}/v4/domains');
+
+xhr.send(data);</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_axios">
+                                                <pre><code>import axios from 'axios';
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_fetch">
+                                                <pre><code>const url = '{{baseUrl}}/v4/domains';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="javascript_jquery">
+                                                <pre><code>const settings = {
+  async: true,
+  crossDomain: true,
+  url: '{{baseUrl}}/v4/domains',
+  method: 'GET',
+  headers: {}
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="kotlin_okhttp">
+                                                <pre><code>val client = OkHttpClient()
+
+val request = Request.Builder()
+  .url("{{baseUrl}}/v4/domains")
+  .get()
+  .build()
+
+val response = client.newCall(request).execute()</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_native">
+                                                <pre><code>const http = require('https');
+
+const options = {
+  method: 'GET',
+  hostname: 'example.com',
+  port: null,
+  path: '/baseUrl/v4/domains',
+  headers: {}
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on('data', function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on('end', function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.end();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_request">
+                                                <pre><code>const request = require('request');
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains'};
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_unirest">
+                                                <pre><code>const unirest = require('unirest');
+
+const req = unirest('GET', '{{baseUrl}}/v4/domains');
+
+req.end(function (res) {
+  if (res.error) throw new Error(res.error);
+
+  console.log(res.body);
+});</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_axios">
+                                                <pre><code>const axios = require('axios').default;
+
+const options = {method: 'GET', url: '{{baseUrl}}/v4/domains'};
+
+try {
+  const { data } = await axios.request(options);
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="node_fetch">
+                                                <pre><code>const fetch = require('node-fetch');
+
+const url = '{{baseUrl}}/v4/domains';
+const options = {method: 'GET'};
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log(data);
+} catch (error) {
+  console.error(error);
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="objc_nsurlsession">
+                                                <pre><code>#import <Foundation/Foundation.h>
+
+NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"{{baseUrl}}/v4/domains"]
+                                                       cachePolicy:NSURLRequestUseProtocolCachePolicy
+                                                   timeoutInterval:10.0];
+[request setHTTPMethod:@"GET"];
+
+NSURLSession *session = [NSURLSession sharedSession];
+NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:request
+                                            completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                                                if (error) {
+                                                    NSLog(@"%@", error);
+                                                } else {
+                                                    NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
+                                                    NSLog(@"%@", httpResponse);
+                                                }
+                                            }];
+[dataTask resume];</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ocaml_cohttp">
+                                                <pre><code>open Cohttp_lwt_unix
+open Cohttp
+open Lwt
+
+let uri = Uri.of_string "{{baseUrl}}/v4/domains" in
+
+Client.call `GET uri
+>>= fun (res, body_stream) ->
+  (* Do stuff with the result *)</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_curl">
+                                                <pre><code><?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "{{baseUrl}}/v4/domains",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_guzzle">
+                                                <pre><code><?php
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('GET', '{{baseUrl}}/v4/domains');
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http1">
+                                                <pre><code><?php
+
+$request = new HttpRequest();
+$request->setUrl('{{baseUrl}}/v4/domains');
+$request->setMethod(HTTP_METH_GET);
+
+try {
+  $response = $request->send();
+
+  echo $response->getBody();
+} catch (HttpException $ex) {
+  echo $ex;
+}</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="php_http2">
+                                                <pre><code><?php
+
+$client = new http\Client;
+$request = new http\Client\Request;
+
+$request->setRequestUrl('{{baseUrl}}/v4/domains');
+$request->setRequestMethod('GET');
+$client->enqueue($request)->send();
+$response = $client->getResponse();
+
+echo $response->getBody();</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_webrequest">
+                                                <pre><code>$response = Invoke-WebRequest -Uri '{{baseUrl}}/v4/domains' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="powershell_restmethod">
+                                                <pre><code>$response = Invoke-RestMethod -Uri '{{baseUrl}}/v4/domains' -Method GET </code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_python3">
+                                                <pre><code>import http.client
+
+conn = http.client.HTTPSConnection("example.com")
+
+conn.request("GET", "/baseUrl/v4/domains")
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="python_requests">
+                                                <pre><code>import requests
+
+url = "{{baseUrl}}/v4/domains"
+
+response = requests.get(url)
+
+print(response.json())</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="r_httr">
+                                                <pre><code>library(httr)
+
+url <- "{{baseUrl}}/v4/domains"
+
+response <- VERB("GET", url, content_type("application/octet-stream"))
+
+content(response, "text")</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_native">
+                                                <pre><code>require 'uri'
+require 'net/http'
+
+url = URI("{{baseUrl}}/v4/domains")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+
+response = http.request(request)
+puts response.read_body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="ruby_faraday">
+                                                <pre><code>require 'faraday'
+
+conn = Faraday.new(
+  url: 'https://example.com',
+)
+
+response = conn.get('/baseUrl/v4/domains') do |req|
+end
+
+puts response.status
+puts response.body</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="rust_reqwest">
+                                                <pre><code>use reqwest;
+
+#[tokio::main]
+pub async fn main() {
+    let url = "{{baseUrl}}/v4/domains";
+
+    let client = reqwest::Client::new();
+    let response = client.get(url)
+        .send()
+        .await;
+
+    let results = response.unwrap()
+        .json::<serde_json::Value>()
+        .await
+        .unwrap();
+
+    dbg!(results);
+}
+</code></pre>
+                                            </div>
+                                            <div class="code-sample active" data-lang="shell_curl">
+                                                <pre><code>curl --request GET \
+  --url {{baseUrl}}/v4/domains</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_httpie">
+                                                <pre><code>http GET {{baseUrl}}/v4/domains</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="shell_wget">
+                                                <pre><code>wget --quiet \
+  --method GET \
+  --output-document \
+  - {{baseUrl}}/v4/domains</code></pre>
+                                            </div>
+                                            <div class="code-sample " data-lang="swift_nsurlsession">
+                                                <pre><code>import Foundation
+
+let request = NSMutableURLRequest(url: NSURL(string: "{{baseUrl}}/v4/domains")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "GET"
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Response Status Tabs -->
+                                    <div class="response-tabs" data-request-id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-">
+                                        <button class="response-tab active" data-response-index="0" data-request-id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-">
+                                            <span class="response-status status-200">200 OK</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Response Content (one visible at a time) -->
+                                    <div class="response-content-container" data-request-id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-">
+                                        <div class="response-content active" data-response-index="0" data-request-id="v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-">
+                                            <div class="response-headers">
+                                                <div class="body-heading">RESPONSE HEADERS</div>
+                                                <hr>
+                                                <div class="param row">
+                                                    <div class="name col-md-4">Content-Type</div>
+                                                    <div class="value col-md-8">application/json</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="response-body">
+                                                <div class="body-heading">RESPONSE BODY <span class="body-type">json</span></div>
+                                                <hr>
+                                                <pre><code class="language-json">{
+  "domains": [
+    {
+      "id": "Qmf2RSrNz5sqt6nznp4JpAyXgT6pY65qwJJn8gESt2iKoi",
+      "name": "zeit.rocks",
+      "cdnEnabled": false,
+      "createdAt": 1549492062697,
+      "boughtAt": 1549492066000,
+      "expiresAt": 1581033599000,
+      "nsVerifiedAt": 1549492417256,
+      "orderedAt": 1549492057859,
+      "serviceType": "zeit.world",
+      "txtVerifiedAt": null,
+      "verified": true,
+      "nameservers": [
+        "f.zeit-world.net",
+        "e.zeit-world.com",
+        "b.zeit-world.co.uk",
+        "c.zeit-world.org"
+      ],
+      "intendedNameservers": [
+        "b.zeit-world.co.uk",
+        "c.zeit-world.org",
+        "e.zeit-world.com",
+        "f.zeit-world.net"
+      ],
+      "verificationRecord": "QmReErtvkKUkogSYEAFJCQVPboxRcrCygaFG8xUKinurD4"
+    }
+  ]
+}</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
+    <script src="assets/script.js"></script>
+    <script>
+        // Data from server
+        var treeData = [{"text":"v1","type":"folder","nodes":[{"text":"integrations","type":"folder","nodes":[{"text":"webhooks","type":"folder","nodes":[{"text":"-id","type":"folder","nodes":[{"text":"Remove a webhook by id","type":"request","method":"DELETE","href":"#v1-integrations-webhooks--id-remove-a-webhook-by-id"}],"docs":""},{"text":"Create a new webhook","type":"request","method":"POST","href":"#v1-integrations-webhooks-create-a-new-webhook"},{"text":"Get a list of existent webhooks","type":"request","method":"GET","href":"#v1-integrations-webhooks-get-a-list-of-existent-webhooks"}],"docs":""}],"docs":""}],"docs":""},{"text":"v4","type":"folder","nodes":[{"text":"domains","type":"folder","nodes":[{"text":"{name}","type":"folder","nodes":[{"text":"Get a domain for the authenticated user by name","type":"request","method":"GET","href":"#v4-domains--name--get-a-domain-for-the-authenticated-user-by-name"}],"docs":""},{"text":"Gets a list of domains registered for the authenticating user.","type":"request","method":"GET","href":"#v4-domains-gets-a-list-of-domains-registered-for-the-authenticating-user-"}],"docs":""}],"docs":""}];
+
+        function renderTree(nodes, container, level = 0) {
+            if (!nodes || nodes.length === 0) return;
+
+            const ul = document.createElement('ul');
+            ul.className = 'tree-list';
+            if (level > 0) ul.style.paddingLeft = '1rem';
+
+            nodes.forEach(node => {
+                const li = document.createElement('li');
+                li.className = 'tree-item';
+
+                if (node.type === 'folder') {
+                    // Folder item
+                    const folderHeader = document.createElement('div');
+                    folderHeader.className = 'folder-header';
+                    folderHeader.innerHTML = `
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">${node.text}</span>
+                    `;
+                    folderHeader.style.cursor = 'pointer';
+                    folderHeader.style.padding = '0.5rem';
+                    folderHeader.style.fontWeight = '600';
+
+                    li.appendChild(folderHeader);
+
+                    if (node.nodes && node.nodes.length > 0) {
+                        const childContainer = document.createElement('div');
+                        childContainer.className = 'folder-children';
+                        childContainer.style.display = 'none';
+                        renderTree(node.nodes, childContainer, level + 1);
+                        li.appendChild(childContainer);
+
+                        // Toggle folder
+                        folderHeader.addEventListener('click', function() {
+                            const isOpen = childContainer.style.display !== 'none';
+                            childContainer.style.display = isOpen ? 'none' : 'block';
+                            folderHeader.querySelector('.folder-icon').className =
+                                isOpen ? 'fas fa-chevron-right folder-icon' : 'fas fa-chevron-down folder-icon';
+                        });
+                    }
+                } else if (node.type === 'request') {
+                    // Request item
+                    const link = document.createElement('a');
+                    link.href = node.href;
+                    link.className = 'request-link';
+                    link.style.display = 'flex';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '0.5rem';
+                    link.style.textDecoration = 'none';
+                    link.style.color = 'inherit';
+                    link.style.gap = '0.5rem';
+
+                    const methodSpan = document.createElement('span');
+                    methodSpan.className = 'method ' + node.method;
+                    methodSpan.textContent = node.method;
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = node.text;
+
+                    link.appendChild(methodSpan);
+                    link.appendChild(nameSpan);
+                    li.appendChild(link);
+                }
+
+                ul.appendChild(li);
+            });
+
+            container.appendChild(ul);
+        }
+
+        // Handle global language selector
+        function setupGlobalLanguageSelector() {
+            const globalSelect = document.getElementById('global-lang-select');
+            if (!globalSelect) return;
+
+            globalSelect.addEventListener('change', function() {
+                const selectedLang = this.value;
+
+                // Update all example request code samples to show the selected language
+                document.querySelectorAll('.example-request-code-samples').forEach(container => {
+                    container.querySelectorAll('.code-sample').forEach(sample => {
+                        sample.classList.remove('active');
+                    });
+
+                    const selectedSample = container.querySelector(`.code-sample[data-lang="${selectedLang}"]`);
+                    if (selectedSample) {
+                        selectedSample.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Handle response tab switching
+        function setupResponseTabs() {
+            document.querySelectorAll('.response-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const requestId = this.getAttribute('data-request-id');
+                    const responseIndex = this.getAttribute('data-response-index');
+
+                    // Update active tab
+                    document.querySelectorAll(`.response-tab[data-request-id="${requestId}"]`).forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    // Update visible response content
+                    document.querySelectorAll(`.response-content[data-request-id="${requestId}"]`).forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    const selectedContent = document.querySelector(`.response-content[data-request-id="${requestId}"][data-response-index="${responseIndex}"]`);
+                    if (selectedContent) {
+                        selectedContent.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const treeContainer = document.getElementById('tree');
+            if (treeContainer && treeData) {
+                renderTree(treeData, treeContainer);
+            }
+
+            setupGlobalLanguageSelector();
+            setupResponseTabs();
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ruby.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+
+    <script>
+        // Wait for all scripts to load before highlighting
+        window.addEventListener('load', function() {
+            console.log('Starting syntax highlighting setup...');
+            console.log('Prism available:', typeof Prism !== 'undefined');
+
+            // Format JSON in response bodies
+            const responseBodies = document.querySelectorAll('.response-body pre code');
+            console.log('Found response bodies:', responseBodies.length);
+
+            responseBodies.forEach(function(codeBlock) {
+                const content = codeBlock.textContent.trim();
+                try {
+                    // Try to parse as JSON
+                    const parsed = JSON.parse(content);
+                    const formatted = JSON.stringify(parsed, null, 2);
+                    codeBlock.textContent = formatted;
+                    console.log('Formatted JSON block');
+                } catch (e) {
+                    // Not valid JSON, check if it's XML
+                    if (content.startsWith('<')) {
+                        codeBlock.classList.remove('language-json');
+                        codeBlock.classList.add('language-markup');
+                        console.log('Added markup class');
+                    }
+                    // Otherwise keep as-is
+                }
+            });
+
+            // Add language classes to request code samples based on data-lang
+            const codeSamples = document.querySelectorAll('.code-sample pre code');
+            console.log('Found code samples:', codeSamples.length);
+
+            codeSamples.forEach(function(codeBlock) {
+                const sample = codeBlock.closest('.code-sample');
+                const lang = sample ? sample.getAttribute('data-lang') : null;
+
+                if (lang) {
+                    const langMap = {
+                        'shell_curl': 'language-bash',
+                        'javascript_fetch': 'language-javascript',
+                        'node_native': 'language-javascript',
+                        'python_requests': 'language-python',
+                        'go_native': 'language-go',
+                        'ruby_native': 'language-ruby',
+                        'java_okhttp': 'language-java',
+                        'csharp_restsharp': 'language-csharp',
+                        'php_curl': 'language-php'
+                    };
+
+                    const prismClass = langMap[lang] || 'language-bash';
+                    codeBlock.classList.add(prismClass);
+                    console.log('Added class:', prismClass, 'for lang:', lang);
+                }
+            });
+
+            // Apply Prism highlighting
+            if (typeof Prism !== 'undefined') {
+                console.log('Calling Prism.highlightAll()...');
+                try {
+                    Prism.highlightAll();
+                    console.log('Prism.highlightAll() completed');
+                } catch (e) {
+                    console.error('Error during Prism.highlightAll():', e);
+                }
+            } else {
+                console.error('Prism is not defined!');
+            }
+        });
+    </script>
+
+    <!-- Fetch in Bruno Button Script -->
+    <script src="https://fetch.usebruno.com/button.js"></script>
+</body>
+</html>
+
